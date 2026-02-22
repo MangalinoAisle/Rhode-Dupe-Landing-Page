@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shop all — rhode skin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,700&display=swap" rel="stylesheet">
+    <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#f0ede8;--white:#fafaf8;--dark:#3a3730;--mid:#8a837a;--light:#e8e3dc;--border:#ddd8d0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);font-size:13px;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;font-family:'DM Sans',sans-serif}
+    .announce{background:var(--dark);color:var(--bg);text-align:center;padding:9px;font-size:11px;letter-spacing:.07em}
+    nav{background:rgba(250,250,248,.92);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;backdrop-filter:blur(8px)}
+    .nav-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:52px}
+    .nav-left{display:flex;gap:28px}.nav-right{display:flex;justify-content:flex-end;gap:28px}
+    .nav-link{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:var(--dark);opacity:.6;transition:opacity .2s;text-decoration:none;position:relative}
+    .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--dark);transition:width .25s}
+    .nav-link:hover::after,.nav-link.active::after{width:100%}
+    .nav-link:hover,.nav-link.active{opacity:1}
+    .nav-logo{font-size:1.4rem;font-weight:700;letter-spacing:-.03em;text-align:center;color:var(--dark);text-decoration:none}
+    .btn{display:inline-block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;padding:9px 22px;border-radius:50px;border:1.5px solid var(--dark);background:transparent;color:var(--dark);cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .btn:hover{background:var(--dark);color:var(--white)}
+    .btn.dark{background:var(--dark);color:var(--white)}
+    .page-header{padding:60px 40px 40px;border-bottom:1px solid var(--border);background:var(--white);position:relative;overflow:hidden}
+    .page-header::after{content:'shop';position:absolute;right:-20px;bottom:-10px;font-size:clamp(6rem,14vw,12rem);font-weight:700;font-style:italic;color:var(--dark);opacity:.04;user-select:none;letter-spacing:-.04em;line-height:1}
+    .page-header h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;font-style:italic;color:var(--dark);margin-bottom:8px}
+    .page-header p{font-size:12.5px;color:var(--mid);font-weight:300}
+    .filters{padding:18px 40px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:52px;z-index:100}
+    .filter-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--mid);margin-right:4px}
+    .filter-btn{padding:6px 16px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--dark);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;letter-spacing:.04em}
+    .filter-btn:hover,.filter-btn.active{background:var(--dark);color:var(--white);border-color:var(--dark)}
+    .filter-count{margin-left:auto;font-size:10.5px;color:var(--mid)}
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border)}
+    .prod-item{border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--white);cursor:pointer;transition:background .25s;position:relative;overflow:hidden}
+    .prod-item:nth-child(3n){border-right:none}
+    .prod-item:hover{background:var(--bg)}
+    .prod-item-top{padding:20px 22px 10px;display:flex;justify-content:space-between;align-items:flex-start}
+    .prod-item-cat{font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:var(--dark);opacity:.55}
+    .prod-badge{background:#d45c5c;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase}
+    .prod-item-img{height:200px;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+    .prod-item-img img{width:auto;height:170px;object-fit:contain;transition:transform .5s ease;filter:drop-shadow(0 8px 28px rgba(58,55,48,.15));position:relative;z-index:1}
+    .prod-item:hover .prod-item-img img{transform:scale(1.06) translateY(-5px)}
+    .prod-fallback{width:66px;height:160px;border-radius:36px 36px 48px 48px;position:relative;z-index:1;animation:fl 5s ease-in-out infinite;box-shadow:0 14px 40px rgba(58,55,48,.13)}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .prod-item-info{padding:14px 22px 22px;border-top:1px solid var(--border)}
+    .prod-item-stars{color:#c0ab8c;font-size:11px;letter-spacing:1px}
+    .prod-item-reviews{font-size:10px;color:var(--mid);margin-bottom:4px}
+    .prod-title{font-size:12px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+    .prod-item-tagline{font-size:11px;color:var(--mid);margin-bottom:12px}
+    .prod-item-footer{display:flex;justify-content:space-between;align-items:center}
+    .prod-p{font-size:13px;font-weight:700;color:var(--dark)}
+    .prod-add-btn{font-size:10px;padding:7px 16px;border-radius:50px;border:1.5px solid var(--dark);background:transparent;color:var(--dark);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .2s}
+    .prod-add-btn:hover,.prod-add-btn.added{background:var(--dark);color:var(--white)}
+    .prod-quickview{position:absolute;bottom:0;left:0;right:0;background:var(--dark);color:var(--white);text-align:center;padding:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:translateY(100%);transition:transform .28s ease;cursor:pointer;z-index:2}
+    .prod-item:hover .prod-quickview{transform:none}
+    .prod-item.hidden{display:none}
+    .notif{position:fixed;bottom:24px;right:24px;background:var(--dark);color:var(--white);padding:12px 22px;font-size:12px;z-index:9999;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;border-radius:2px;letter-spacing:.02em}
+    .notif.show{opacity:1;transform:none}
+    @media(max-width:900px){
+      .nav-left,.nav-right{display:none}.nav-inner{padding:0 20px}
+      .products-grid{grid-template-columns:1fr 1fr}
+      .prod-item:nth-child(3n){border-right:1px solid var(--border)}
+      .prod-item:nth-child(2n){border-right:none}
+      .page-header{padding:40px 20px 28px}.filters{padding:14px 20px;top:52px}
+    }
+    </style>
+</head>
+<body>
+    <div class="notif" id="notif"></div>
+    <div class="announce">free shipping on orders over $45 · glazed &amp; ready ✨</div>
+    <nav>
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a href="index.html" class="nav-link">shop</a>
+          <a href="about.html" class="nav-link">about</a>
+          <a href="blog.html" class="nav-link">blog</a>
+        </div>
+        <a href="index.html" class="nav-logo">rhode</a>
+        <div class="nav-right">
+          <a href="contact.html" class="nav-link">contact</a>
+          <a href="cart.html" class="nav-link cart-link">cart (0)</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-header">
+      <h1>shop all.</h1>
+      <p>High-performance essentials for your daily glow ritual.</p>
+    </div>
+
+    <div class="filters">
+      <span class="filter-label">filter:</span>
+      <button class="filter-btn active" data-filter="all">all</button>
+      <button class="filter-btn" data-filter="prep">prep</button>
+      <button class="filter-btn" data-filter="cleanse">cleanse</button>
+      <button class="filter-btn" data-filter="glaze">glaze</button>
+      <button class="filter-btn" data-filter="comfort">comfort</button>
+      <button class="filter-btn" data-filter="lip">lip</button>
+      <span class="filter-count" id="filterCount">6 products</span>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <div class="prod-item" data-cat="prep" data-name="Glazing Milk" data-price="$32.00">
+        <div class="prod-item-top"><span class="prod-item-cat">prep</span><span class="prod-badge">allure ★</span></div>
+        <div class="prod-item-img">
+          <img src="img/glazing milk.webp" alt="Glazing Milk" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="prod-fallback" style="display:none;background:linear-gradient(175deg,#c4c0b8,#a8a49c)"></div>
+        </div>
+        <div class="prod-item-info">
+          <div class="prod-item-stars">★★★★★</div><div class="prod-item-reviews">(1,464)</div>
+          <div class="prod-title">glazing milk</div>
+          <div class="prod-item-tagline">The essential prep layer</div>
+          <div class="prod-item-footer"><span class="prod-p">$32.00</span><button class="prod-add-btn" onclick="addCart('Glazing Milk','$32.00');event.stopPropagation()">+ add</button></div>
+        </div>
+        <div class="prod-quickview" onclick="notify('Glazing Milk · $32.00 🤍');event.stopPropagation()">quick view</div>
+      </div>
+
+      <div class="prod-item" data-cat="cleanse" data-name="Pineapple Refresh" data-price="$30.00">
+        <div class="prod-item-top"><span class="prod-item-cat">cleanse</span></div>
+        <div class="prod-item-img">
+          <img src="img/pineapple refresh.webp" alt="Pineapple Refresh" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="prod-fallback" style="display:none;background:linear-gradient(175deg,#d4d0c8,#b8b4ac)"></div>
+        </div>
+        <div class="prod-item-info">
+          <div class="prod-item-stars">★★★★★</div><div class="prod-item-reviews">(1,336)</div>
+          <div class="prod-title">pineapple refresh</div>
+          <div class="prod-item-tagline">The daily cleanser</div>
+          <div class="prod-item-footer"><span class="prod-p">$30.00</span><button class="prod-add-btn" onclick="addCart('Pineapple Refresh','$30.00');event.stopPropagation()">+ add</button></div>
+        </div>
+        <div class="prod-quickview" onclick="notify('Pineapple Refresh · $30.00 🤍');event.stopPropagation()">quick view</div>
+      </div>
+
+      <div class="prod-item" data-cat="glaze" data-name="Peptide Glazing Fluid" data-price="$34.00">
+        <div class="prod-item-top"><span class="prod-item-cat">glaze</span></div>
+        <div class="prod-item-img">
+          <img src="img/peptide glazing fluid.webp" alt="Peptide Glazing Fluid" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="prod-fallback" style="display:none;background:linear-gradient(175deg,#ccc8c0,#b0aca4)"></div>
+        </div>
+        <div class="prod-item-info">
+          <div class="prod-item-stars">★★★★☆</div><div class="prod-item-reviews">(3,555)</div>
+          <div class="prod-title">peptide glazing fluid</div>
+          <div class="prod-item-tagline">The dewy hydration layer</div>
+          <div class="prod-item-footer"><span class="prod-p">$34.00</span><button class="prod-add-btn" onclick="addCart('Peptide Glazing Fluid','$34.00');event.stopPropagation()">+ add</button></div>
+        </div>
+        <div class="prod-quickview" onclick="notify('Peptide Glazing Fluid · $34.00 🤍');event.stopPropagation()">quick view</div>
+      </div>
+
+      <div class="prod-item" data-cat="comfort" data-name="Barrier Restore Cream" data-price="$28.00">
+        <div class="prod-item-top"><span class="prod-item-cat">comfort</span></div>
+        <div class="prod-item-img">
+          <img src="img/barrier restore cream.webp" alt="Barrier Restore Cream" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="prod-fallback" style="display:none;background:linear-gradient(175deg,#d0ccc4,#b4b0a8)"></div>
+        </div>
+        <div class="prod-item-info">
+          <div class="prod-item-stars">★★★★★</div><div class="prod-item-reviews">(2,340)</div>
+          <div class="prod-title">barrier restore cream</div>
+          <div class="prod-item-tagline">Comforting daily moisturizer</div>
+          <div class="prod-item-footer"><span class="prod-p">$28.00</span><button class="prod-add-btn" onclick="addCart('Barrier Restore Cream','$28.00');event.stopPropagation()">+ add</button></div>
+        </div>
+        <div class="prod-quickview" onclick="notify('Barrier Restore Cream · $28.00 🤍');event.stopPropagation()">quick view</div>
+      </div>
+
+      <div class="prod-item" data-cat="lip" data-name="Peptide Lip Treatment" data-price="$16.00">
+        <div class="prod-item-top"><span class="prod-item-cat">lip</span><span class="prod-badge">bestseller</span></div>
+        <div class="prod-item-img">
+          <img src="img/peptide lip.webp" alt="Peptide Lip Treatment" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="prod-fallback" style="display:none;background:linear-gradient(175deg,#d8d4cc,#bcb8b0)"></div>
+        </div>
+        <div class="prod-item-info">
+          <div class="prod-item-stars">★★★★★</div><div class="prod-item-reviews">(8,221)</div>
+          <div class="prod-title">peptide lip treatment</div>
+          <div class="prod-item-tagline">The iconic glazed lip</div>
+          <div class="prod-item-footer"><span class="prod-p">$16.00</span><button class="prod-add-btn" onclick="addCart('Peptide Lip Treatment','$16.00');event.stopPropagation()">+ add</button></div>
+        </div>
+        <div class="prod-quickview" onclick="notify('Peptide Lip Treatment · $16.00 🤍');event.stopPropagation()">quick view</div>
+      </div>
+
+      <div class="prod-item" data-cat="glaze" data-name="pocket blush" data-price="$29.00">
+        <div class="prod-item-top"><span class="prod-item-cat">prep</span></div>
+        <div class="prod-item-img">
+          <img src="img/pocket blush.webp" alt="pocket blush" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="prod-fallback" style="display:none;background:linear-gradient(175deg,#e0dcd4,#c8c4bc)"></div>
+        </div>
+        <div class="prod-item-info">
+          <div class="prod-item-stars">★★★★★</div><div class="prod-item-reviews">(4,118)</div>
+          <div class="prod-title">Pocket Blush</div>
+          <div class="prod-item-tagline">The natural flush</div>
+          <div class="prod-item-footer"><span class="prod-p">$29.00</span><button class="prod-add-btn" onclick="addCart('pocket blush','$29.00');event.stopPropagation()">+ add</button></div>
+        </div>
+        <div class="prod-quickview" onclick="notify('pocket blush · $29.00 🤍');event.stopPropagation()">quick view</div>
+      </div>
+
+    </div>
+
+    <script>
+    function addCart(name,price){
+      let cart=JSON.parse(localStorage.getItem('rhode_cart')||'[]');
+      const ex=cart.find(i=>i.name===name);
+      if(ex)ex.qty++;else cart.push({name,price,qty:1});
+      localStorage.setItem('rhode_cart',JSON.stringify(cart));
+      notify(name+' added to bag 🤍');
+      updateCartLink();
+    }
+    function updateCartLink(){
+      const cart=JSON.parse(localStorage.getItem('rhode_cart')||'[]');
+      const count=cart.reduce((s,i)=>s+i.qty,0);
+      document.querySelectorAll('.cart-link').forEach(el=>el.textContent='cart ('+count+')');
+    }
+    function notify(msg){
+      const n=document.getElementById('notif');
+      n.textContent=msg;n.classList.add('show');
+      setTimeout(()=>n.classList.remove('show'),2800);
+    }
+    updateCartLink();
+
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        const f=this.dataset.filter;
+        const items=document.querySelectorAll('.prod-item');
+        let count=0;
+        items.forEach(item=>{
+          const show=f==='all'||item.dataset.cat===f;
+          item.classList.toggle('hidden',!show);
+          if(show)count++;
+        });
+        document.getElementById('filterCount').textContent=count+' product'+(count!==1?'s':'');
+      });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rhode skin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f0ede8;--white:#fafaf8;--dark:#3a3730;--mid:#8a837a;--light:#e8e3dc;--border:#ddd8d0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);font-size:13px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--dark);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--dark);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .08s linear,width .2s,height .2s,opacity .2s;opacity:.4}
+.cursor.hidden,.cursor-ring.hidden{opacity:0}
+body:hover .cursor{opacity:1}
+
+.announce{background:var(--dark);color:var(--bg);text-align:center;padding:9px;font-size:11px;letter-spacing:.07em;cursor:default}
+.announce span{display:inline-block;animation:marquee-text 18s linear infinite}
+@keyframes marquee-text{0%,100%{transform:none}50%{transform:none}}
+
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;backdrop-filter:blur(8px);background:rgba(250,250,248,.92)}
+.nav-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:52px}
+.nav-left{display:flex;gap:28px}.nav-right{display:flex;justify-content:flex-end;gap:28px}
+.nav-link{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:var(--dark);opacity:.6;transition:opacity .2s;text-decoration:none;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--dark);transition:width .25s}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-link:hover,.nav-link.active{opacity:1}
+.nav-logo{font-family:'DM Sans',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.03em;text-align:center;color:var(--dark);text-decoration:none;transition:opacity .2s}
+.nav-logo:hover{opacity:.6}
+.cart-link{position:relative}
+
+.btn{display:inline-block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;padding:9px 22px;border-radius:50px;border:1.5px solid var(--dark);background:transparent;color:var(--dark);cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;text-decoration:none}
+.btn:hover{background:var(--dark);color:var(--white)}
+.btn.dark{background:var(--dark);color:var(--white)}
+.btn.dark:hover{opacity:.75}
+
+/* HERO */
+.hero{position:relative;height:520px;overflow:hidden;background:linear-gradient(160deg,#d8d4cc 0%,#e4e0d8 45%,#c8c4bc 100%);cursor:none}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .8s ease}
+.hero-img.loaded{opacity:1}
+.hero-shapes{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;padding-top:30px;transition:opacity .6s}
+.hero-shapes.hidden{opacity:0}
+.hs{border-radius:40% 40% 52% 52%/55% 55% 45% 45%;animation:fl 5s ease-in-out infinite}
+.hs1{width:74px;height:192px;background:linear-gradient(175deg,#b8b4ac,#9c9890);transform:rotate(-7deg);animation-delay:0s;opacity:.65}
+.hs2{width:58px;height:152px;background:linear-gradient(175deg,#c8c4bc,#aca8a0);transform:rotate(3deg);border-radius:50% 50% 45% 45%/55% 55% 45% 45%;animation-delay:.8s;opacity:.6}
+.hs3{width:84px;height:208px;background:linear-gradient(175deg,#d0ccc4,#b4b0a8);transform:rotate(-2deg);animation-delay:1.6s;opacity:.65}
+.hs4{width:62px;height:168px;background:linear-gradient(175deg,#c0bcb4,#a4a09c);transform:rotate(5deg);animation-delay:.4s;opacity:.6}
+.hs5{width:50px;height:132px;background:linear-gradient(175deg,#bab6ae,#9e9a96);transform:rotate(-9deg);animation-delay:1.2s;opacity:.55}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(232,228,220,.7) 0%,transparent 60%)}
+.hero-text{position:absolute;bottom:48px;left:44px;animation:fadeup .9s ease .2s both}
+.hero-text h1{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:300;color:var(--dark);margin-bottom:16px;line-height:1.25}
+.hero-text h1 em{font-style:italic;font-weight:700}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* MARQUEE */
+.marquee-bar{background:var(--dark);overflow:hidden;white-space:nowrap;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.marquee-track{display:inline-flex;animation:marq 22s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{font-size:10.5px;color:var(--bg);letter-spacing:.16em;text-transform:uppercase;padding:0 36px;opacity:.7;cursor:default;transition:opacity .2s}
+.marquee-item:hover{opacity:1}
+.marquee-dot{opacity:.3;padding:0 4px}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* PRODUCT CARDS */
+.product-strip{background:var(--white);border-bottom:1px solid var(--border)}
+.section-header{padding:24px 40px 0;display:flex;justify-content:space-between;align-items:flex-end}
+.section-header h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;font-style:italic;color:var(--dark)}
+.product-scroll{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);margin-top:20px}
+.prod-card{border-right:1px solid var(--border);cursor:pointer;transition:background .25s;position:relative;overflow:hidden}
+.prod-card:last-child{border-right:none}
+.prod-card:hover{background:var(--bg)}
+.prod-card-top{padding:20px 22px 10px;display:flex;justify-content:space-between;align-items:flex-start}
+.prod-cat{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:var(--dark)}
+.prod-badge{background:#d45c5c;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase}
+.prod-img{height:185px;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;overflow:hidden}
+.prod-img img{width:auto;height:160px;object-fit:contain;transition:transform .4s ease;position:relative;z-index:1;filter:drop-shadow(0 8px 24px rgba(58,55,48,.15))}
+.prod-card:hover .prod-img img{transform:scale(1.06) translateY(-4px)}
+.prod-sh{border-radius:35% 35% 50% 50%/45% 45% 55% 55%;animation:fl 6s ease-in-out infinite}
+.prod-img-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:160px}
+.prod-info{padding:14px 22px 24px;border-top:1px solid var(--border)}
+.stars{color:#c0ab8c;font-size:11px;letter-spacing:1px}
+.review-count{font-size:10px;color:var(--mid);margin-bottom:4px}
+.prod-name{font-size:11.5px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.prod-tagline{font-size:11px;color:var(--mid);margin-bottom:10px}
+.prod-footer{display:flex;justify-content:space-between;align-items:center}
+.prod-price{font-size:12.5px;font-weight:700;color:var(--dark)}
+.add-btn{font-size:10px;padding:6px 14px;border-radius:50px;border:1.5px solid var(--dark);background:transparent;color:var(--dark);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .2s}
+.add-btn:hover{background:var(--dark);color:var(--white)}
+.add-btn.added{background:var(--dark);color:var(--white);transform:scale(.96)}
+
+/* QUICK VIEW overlay */
+.prod-quickview{position:absolute;bottom:0;left:0;right:0;background:var(--dark);color:var(--white);text-align:center;padding:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:translateY(100%);transition:transform .28s ease;cursor:pointer;z-index:2}
+.prod-card:hover .prod-quickview{transform:none}
+
+/* PHILOSOPHY */
+.philosophy{background:var(--bg);min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px;position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.phil-blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pb{position:absolute;border-radius:50%;background:var(--white)}
+.pb1{width:200px;height:200px;left:-60px;top:50%;transform:translateY(-50%);opacity:.45}
+.pb2{width:130px;height:130px;right:-40px;top:30%;opacity:.3}
+.pb3{width:80px;height:80px;right:15%;bottom:15%;opacity:.25}
+.philosophy h2{font-size:clamp(2rem,5vw,3.8rem);font-weight:700;font-style:italic;color:var(--dark);line-height:1.15;margin-bottom:16px;position:relative;z-index:1}
+.philosophy p{font-size:13px;color:var(--mid);max-width:420px;line-height:1.8;font-weight:300;margin-bottom:28px;position:relative;z-index:1}
+
+/* SKIN QUIZ STRIP */
+.quiz-strip{background:var(--dark);color:var(--bg);padding:48px 40px;border-bottom:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden}
+.quiz-strip::before{content:'quiz';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-size:clamp(5rem,12vw,10rem);font-weight:700;font-style:italic;opacity:.04;color:var(--bg);user-select:none;letter-spacing:-.04em}
+.quiz-inner{position:relative;z-index:1;max-width:600px}
+.quiz-label{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:rgba(240,237,232,.4);margin-bottom:12px}
+.quiz-title{font-size:clamp(1.4rem,2.8vw,2.1rem);font-weight:700;font-style:italic;margin-bottom:20px;opacity:.92;line-height:1.2}
+.quiz-options{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.quiz-opt{padding:8px 18px;border:1px solid rgba(240,237,232,.2);border-radius:50px;font-size:11px;letter-spacing:.06em;cursor:pointer;transition:all .2s;color:rgba(240,237,232,.6)}
+.quiz-opt:hover,.quiz-opt.active{border-color:var(--bg);color:var(--bg);background:rgba(240,237,232,.08)}
+.quiz-result{display:none;padding:18px;border:1px solid rgba(240,237,232,.15);margin-bottom:16px;animation:fadeup .4s ease both}
+.quiz-result.show{display:block}
+.quiz-result-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;opacity:.7}
+.quiz-result-text{font-size:12px;opacity:.5;line-height:1.65;font-weight:300}
+
+/* EDITORIAL */
+.editorial{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.ed-visual{background:var(--light);position:relative;min-height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-right:1px solid var(--border)}
+.ed-visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;position:absolute;inset:0}
+.ed-visual:hover img{transform:scale(1.04)}
+.ed-bg-word{font-size:clamp(6rem,13vw,11rem);font-weight:700;font-style:italic;color:var(--dark);opacity:.06;position:absolute;user-select:none;white-space:nowrap;letter-spacing:-.04em}
+.ed-shapes{position:relative;z-index:1;display:flex;gap:12px;align-items:flex-end}
+.ed-s{border-radius:40px 40px 50px 50px;animation:fl 7s ease-in-out infinite}
+.ed-right{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+.ed-label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--mid);margin-bottom:14px}
+.ed-title{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:700;font-style:italic;color:var(--dark);line-height:1.2;margin-bottom:18px}
+.ed-body{font-size:13px;color:var(--mid);line-height:1.78;font-weight:300;margin-bottom:28px}
+.ed-links{display:flex;flex-direction:column}
+.ed-link{font-size:12px;color:var(--mid);padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;transition:color .2s;text-decoration:none}
+.ed-link:hover{color:var(--dark)}
+.ed-link span{opacity:.35;font-size:14px}
+
+/* PRODUCT FEATURE */
+.prod-feature{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.pf-left{background:var(--bg);min-height:420px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-right:1px solid var(--border)}
+.pf-left img{height:280px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 20px 60px rgba(58,55,48,.18));transition:transform .5s ease}
+.pf-left:hover img{transform:scale(1.04) translateY(-6px)}
+.pf-bg-label{font-size:clamp(3rem,7vw,6rem);font-weight:700;font-style:italic;color:var(--dark);opacity:.07;position:absolute;top:28px;left:28px;line-height:1}
+.pf-shape{width:88px;height:205px;border-radius:44px 44px 55px 55px;background:linear-gradient(170deg,#d0ccc4,#b4b0a8);position:relative;z-index:1;animation:fl 5s ease-in-out infinite;box-shadow:0 20px 60px rgba(58,55,48,.15)}
+.pf-right{padding:52px 52px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+.pf-stars{color:#c0ab8c;font-size:13px;letter-spacing:1px;margin-bottom:4px}
+.pf-reviews{font-size:11px;color:var(--mid);margin-bottom:12px}
+.pf-name{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:700;font-style:italic;color:var(--dark);margin-bottom:6px;line-height:1.1}
+.pf-sub{font-size:12px;color:var(--mid);font-style:italic;margin-bottom:20px}
+.pf-desc{font-size:13px;color:var(--mid);line-height:1.75;font-weight:300;margin-bottom:28px;max-width:340px}
+.pf-progress{width:100%;height:2px;background:var(--light);margin-bottom:28px;overflow:hidden}
+.pf-progress-fill{height:100%;width:20%;background:var(--dark);transition:width 1.2s ease}
+.pf-counter{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mid);margin-bottom:6px}
+
+/* UGC */
+.ugc{background:var(--white);border-bottom:1px solid var(--border)}
+.ugc-top{padding:28px 40px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.ugc-top h3{font-size:13px;font-weight:600;color:var(--dark)}
+.ugc-top a{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mid);transition:color .2s;text-decoration:none}
+.ugc-top a:hover{color:var(--dark)}
+.ugc-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.ugc-cell{aspect-ratio:1;overflow:hidden;border-right:1px solid var(--border);position:relative;cursor:pointer}
+.ugc-cell:last-child{border-right:none}
+.ugc-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:transform .4s ease}
+.ugc-inner img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ugc-cell:hover .ugc-inner img,.ugc-cell:hover .ugc-inner{transform:scale(1.06)}
+.ugc-overlay{position:absolute;inset:0;background:rgba(58,55,48,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
+.ugc-overlay-tag{opacity:0;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--white);transition:opacity .3s;background:rgba(58,55,48,.7);padding:5px 12px}
+.ugc-cell:hover .ugc-overlay{background:rgba(58,55,48,.12)}
+.ugc-cell:hover .ugc-overlay-tag{opacity:1}
+
+/* RESTORE */
+.restore{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.rest-left{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border);background:var(--white)}
+.rest-left h2{font-size:clamp(1.2rem,2.3vw,1.85rem);font-weight:700;line-height:1.35;color:var(--dark);margin-bottom:28px}
+.rest-left h2 em{font-style:italic}
+.rest-links{display:flex;flex-direction:column;margin-top:8px}
+.rest-link{font-size:12.5px;color:var(--mid);padding:12px 0;border-bottom:1px solid var(--border);transition:color .2s;display:flex;justify-content:space-between;align-items:center;text-decoration:none}
+.rest-link:hover{color:var(--dark)}
+.rest-link span{opacity:.3}
+.rest-right{background:var(--light);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:340px}
+.rest-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;transition:transform .6s ease}
+.rest-right:hover img{transform:scale(1.04)}
+.rest-word{font-size:clamp(4rem,9vw,8rem);font-weight:700;font-style:italic;color:var(--dark);opacity:.07;position:absolute;user-select:none;letter-spacing:-.04em}
+.rest-blobs{position:absolute;inset:0;pointer-events:none}
+.rb{position:absolute;border-radius:50%}
+.rb1{width:260px;height:260px;background:var(--white);top:-80px;right:-80px;opacity:.5}
+.rb2{width:150px;height:150px;background:var(--border);bottom:-40px;left:-30px;opacity:.6}
+.rest-shapes{position:relative;z-index:1;display:flex;gap:12px;align-items:center}
+.rst-sh{border-radius:50px;animation:fl 6s ease-in-out infinite;box-shadow:0 12px 40px rgba(58,55,48,.12)}
+
+/* SEPHORA */
+.sephora{background:var(--dark);min-height:280px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.05)}
+.seph-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.seph-ring{border-radius:50%;border:1px solid rgba(240,237,232,.05);position:absolute;animation:ring-pulse 4s ease-in-out infinite}
+.sr1{width:500px;height:500px;animation-delay:0s}
+.sr2{width:350px;height:350px;animation-delay:.8s}
+.sr3{width:200px;height:200px;animation-delay:1.6s}
+@keyframes ring-pulse{0%,100%{opacity:.05;transform:scale(1)}50%{opacity:.12;transform:scale(1.04)}}
+.seph-content{position:relative;z-index:1;color:var(--bg)}
+.seph-content h2{font-size:clamp(1.6rem,4vw,3rem);font-weight:700;font-style:italic;margin-bottom:4px;opacity:.9}
+.seph-content p{font-size:.9rem;opacity:.35;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+
+/* BIG LOGO */
+.big-logo{background:var(--bg);overflow:hidden;padding:44px 0 0;text-align:center}
+.big-logo-text{font-size:clamp(7rem,25vw,20rem);font-weight:700;color:var(--dark);opacity:.1;line-height:.88;letter-spacing:-.04em;display:block;user-select:none;transition:opacity .4s}
+.big-logo:hover .big-logo-text{opacity:.14}
+
+/* FOOTER */
+footer{background:var(--white);border-top:1px solid var(--border);padding:48px 40px 28px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+.footer-tagline{font-size:12.5px;color:var(--dark);font-weight:500;margin-bottom:6px}
+.footer-sub{font-size:11.5px;color:var(--mid);line-height:1.65;margin-bottom:14px}
+.footer-form{display:flex}
+.footer-form input{flex:1;padding:9px 14px;border:1px solid var(--border);border-right:none;font-size:11.5px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);outline:none;transition:border-color .2s}
+.footer-form input:focus{border-color:var(--dark)}
+.footer-form input::placeholder{color:var(--mid)}
+.footer-form button{padding:9px 16px;background:var(--dark);color:var(--white);border:none;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'DM Sans',sans-serif;cursor:pointer;transition:opacity .2s}
+.footer-form button:hover{opacity:.75}
+.footer-col-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--dark);margin-bottom:14px}
+.footer-col a,.footer-col p{display:block;font-size:11.5px;color:var(--mid);margin-bottom:9px;line-height:1.5;transition:color .2s}
+.footer-col a:hover{color:var(--dark)}
+.footer-social{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mid);margin-bottom:9px;cursor:pointer;transition:color .2s}
+.footer-social:hover{color:var(--dark)}
+.sdot{width:13px;height:13px;border-radius:50%;background:var(--mid);opacity:.35;transition:opacity .2s}
+.footer-social:hover .sdot{opacity:.6}
+.footer-bottom{border-top:1px solid var(--border);padding-top:18px;text-align:center;font-size:10.5px;color:var(--mid)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+.notif{position:fixed;bottom:24px;right:24px;background:var(--dark);color:var(--white);padding:12px 22px;font-size:12px;z-index:9999;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;border-radius:2px;letter-spacing:.02em;max-width:280px}
+.notif.show{opacity:1;transform:none}
+
+/* QUICK VIEW MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(58,55,48,.5);z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-54%);width:min(680px,90vw);background:var(--white);z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;display:grid;grid-template-columns:1fr 1fr;max-height:90vh;overflow:hidden}
+.modal-overlay.open .modal{opacity:1;transform:translate(-50%,-50%);pointer-events:all}
+.modal-img-side{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:40px;position:relative;overflow:hidden;min-height:360px}
+.modal-img-side img{width:auto;height:220px;object-fit:contain;filter:drop-shadow(0 12px 36px rgba(58,55,48,.18));position:relative;z-index:1}
+.modal-img-fallback{width:80px;height:180px;border-radius:44px;background:linear-gradient(170deg,#d0ccc4,#b4b0a8);position:relative;z-index:1;box-shadow:0 14px 40px rgba(58,55,48,.15)}
+.modal-info{padding:40px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.modal-cat{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--mid);margin-bottom:10px}
+.modal-name{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:700;font-style:italic;color:var(--dark);line-height:1.15;margin-bottom:6px}
+.modal-stars{color:#c0ab8c;font-size:12px;letter-spacing:1px;margin-bottom:16px}
+.modal-desc{font-size:12.5px;color:var(--mid);line-height:1.75;font-weight:300;margin-bottom:28px}
+.modal-price{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:16px}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:none;border:1px solid var(--border);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mid);transition:all .2s;z-index:2}
+.modal-close:hover{background:var(--dark);color:var(--white);border-color:var(--dark)}
+
+@media(max-width:900px){
+  .nav-left,.nav-right{display:none}
+  .nav-inner{padding:0 20px}
+  .product-scroll{grid-template-columns:1fr 1fr}
+  .editorial,.prod-feature,.restore{grid-template-columns:1fr}
+  .ed-visual{min-height:220px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .ugc-grid{grid-template-columns:1fr 1fr}
+  .section-header{padding:20px 20px 0}
+  .ed-right,.rest-left,.pf-right{padding:40px 24px}
+  .modal{grid-template-columns:1fr;width:90vw}
+  .modal-img-side{min-height:220px}
+  .cursor,.cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="notif" id="notif"></div>
+<div class="announce">free shipping on orders over $45 · glazed &amp; ready ✨</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link active">shop</a>
+      <a href="about.html" class="nav-link">about</a>
+      <a href="blog.html" class="nav-link">blog</a>
+    </div>
+    <a href="index.html" class="nav-logo">rhode</a>
+    <div class="nav-right">
+      <a href="contact.html" class="nav-link">contact</a>
+      <a href="cart.html" class="nav-link cart-link">cart (0)</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <img class="hero-img" src="img/r4.webp" alt="rhode skin hero" onload="this.classList.add('loaded');document.querySelector('.hero-shapes').classList.add('hidden')" onerror="this.style.display='none'">
+  <div class="hero-shapes">
+    <div class="hs hs1"></div>
+    <div class="hs hs2"></div>
+    <div class="hs hs3"></div>
+    <div class="hs hs4"></div>
+    <div class="hs hs5"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1>Refresh your routine.<br><em>Feel the glow.</em></h1>
+    <a href="#shop" class="btn">meet the lineup</a>
+  </div>
+</div>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Glazing Milk</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Pineapple Refresh</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Peptide Glazing Fluid</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Barrier Restore Cream</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Lip Treatment</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Skin Tint</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Glazing Milk</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Pineapple Refresh</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Peptide Glazing Fluid</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Barrier Restore Cream</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Lip Treatment</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Skin Tint</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<div class="product-strip" id="shop">
+  <div class="section-header reveal">
+    <h2>the lineup.</h2>
+    <a href="products.html" class="btn" style="margin-bottom:4px">shop all</a>
+  </div>
+  <div class="product-scroll">
+
+    <div class="prod-card reveal" data-name="Glazing Milk" data-price="$32.00" data-cat="prep" data-stars="★★★★★" data-reviews="(1,464)" data-tagline="The essential prep layer" data-img="img/glazing milk.webp" data-desc="A lightweight, milky essence that preps skin for the layers ahead. Leaves skin dewy, plumped, and glass-like with each use.">
+      <div class="prod-card-top"><span class="prod-cat">prep</span><span class="prod-badge">allure ★</span></div>
+      <div class="prod-img">
+        <img src="img/glazing milk.webp" alt="Glazing Milk" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="prod-img-fallback" style="display:none"><div class="prod-sh" style="width:60px;height:152px;background:linear-gradient(175deg,#c4c0b8,#a8a49c);animation-delay:0s;box-shadow:0 14px 40px rgba(58,55,48,.13)"></div></div>
+      </div>
+      <div class="prod-info">
+        <div class="stars">★★★★★</div><div class="review-count">(1,464)</div>
+        <div class="prod-name">glazing milk</div>
+        <div class="prod-tagline">The essential prep layer</div>
+        <div class="prod-footer"><span class="prod-price">$32.00</span><button class="add-btn" onclick="addCart('Glazing Milk','$32.00');event.stopPropagation()">+ add</button></div>
+      </div>
+      <div class="prod-quickview" onclick="openModal(this.parentElement)">quick view</div>
+    </div>
+
+    <div class="prod-card reveal" style="transition-delay:.07s" data-name="Pineapple Refresh" data-price="$30.00" data-cat="cleanse" data-stars="★★★★★" data-reviews="(1,336)" data-tagline="The daily cleanser" data-img="img/pineapple refresh.webp" data-desc="A gentle everyday cleanser that leaves skin feeling clean, soft, and balanced — never stripped. Formulated with pineapple enzyme for a fresh, luminous complexion.">
+      <div class="prod-card-top"><span class="prod-cat">cleanse</span></div>
+      <div class="prod-img">
+        <img src="img/pineapple refresh.webp" alt="Pineapple Refresh" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="prod-img-fallback" style="display:none"><div class="prod-sh" style="width:68px;height:168px;background:linear-gradient(175deg,#d4d0c8,#b8b4ac);border-radius:32% 32% 50% 50%/40% 40% 60% 60%;animation-delay:.6s;box-shadow:0 14px 40px rgba(58,55,48,.13)"></div></div>
+      </div>
+      <div class="prod-info">
+        <div class="stars">★★★★★</div><div class="review-count">(1,336)</div>
+        <div class="prod-name">pineapple refresh</div>
+        <div class="prod-tagline">The daily cleanser</div>
+        <div class="prod-footer"><span class="prod-price">$30.00</span><button class="add-btn" onclick="addCart('Pineapple Refresh','$30.00');event.stopPropagation()">+ add</button></div>
+      </div>
+      <div class="prod-quickview" onclick="openModal(this.parentElement)">quick view</div>
+    </div>
+
+    <div class="prod-card reveal" style="transition-delay:.14s" data-name="Peptide Glazing Fluid" data-price="$34.00" data-cat="glaze" data-stars="★★★★☆" data-reviews="(3,555)" data-tagline="The dewy hydration layer" data-img="img/peptide glazing fluid.webp" data-desc="A lightweight serum that delivers powerful peptides deep into the skin barrier for lasting hydration and a signature glass-skin glow.">
+      <div class="prod-card-top"><span class="prod-cat">glaze</span></div>
+      <div class="prod-img">
+        <img src="img/peptide glazing fluid.webp" alt="Peptide Glazing Fluid" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="prod-img-fallback" style="display:none"><div class="prod-sh" style="width:56px;height:146px;background:linear-gradient(175deg,#ccc8c0,#b0aca4);animation-delay:1.2s;box-shadow:0 14px 40px rgba(58,55,48,.13)"></div></div>
+      </div>
+      <div class="prod-info">
+        <div class="stars">★★★★☆</div><div class="review-count">(3,555)</div>
+        <div class="prod-name">peptide glazing fluid</div>
+        <div class="prod-tagline">The dewy hydration layer</div>
+        <div class="prod-footer"><span class="prod-price">$34.00</span><button class="add-btn" onclick="addCart('Peptide Glazing Fluid','$34.00');event.stopPropagation()">+ add</button></div>
+      </div>
+      <div class="prod-quickview" onclick="openModal(this.parentElement)">quick view</div>
+    </div>
+
+    <div class="prod-card reveal" style="transition-delay:.21s" data-name="Barrier Restore Cream" data-price="$28.00" data-cat="comfort" data-stars="★★★★★" data-reviews="(2,340)" data-tagline="Comforting daily moisturizer" data-img="img/barrier restore cream.webp" data-desc="A rich, gentle moisturizer that nourishes and repairs the skin barrier. Deeply comforting without clogging pores — for all skin types.">
+      <div class="prod-card-top"><span class="prod-cat">comfort</span></div>
+      <div class="prod-img">
+        <img src="img/barrier restore cream.webp" alt="Barrier Restore Cream" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="prod-img-fallback" style="display:none"><div class="prod-sh" style="width:70px;height:170px;background:linear-gradient(175deg,#d0ccc4,#b4b0a8);border-radius:50% 50% 45% 45%;animation-delay:1.8s;box-shadow:0 14px 40px rgba(58,55,48,.13)"></div></div>
+      </div>
+      <div class="prod-info">
+        <div class="stars">★★★★★</div><div class="review-count">(2,340)</div>
+        <div class="prod-name">barrier restore cream</div>
+        <div class="prod-tagline">Comforting daily moisturizer</div>
+        <div class="prod-footer"><span class="prod-price">$28.00</span><button class="add-btn" onclick="addCart('Barrier Restore Cream','$28.00');event.stopPropagation()">+ add</button></div>
+      </div>
+      <div class="prod-quickview" onclick="openModal(this.parentElement)">quick view</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="philosophy reveal">
+  <div class="phil-blobs"><div class="pb pb1"></div><div class="pb pb2"></div><div class="pb pb3"></div></div>
+  <h2>one of everything<br>really good</h2>
+  <p>A collection of intentional, high-performance essentials you reach for on a daily basis. The ones you love, rely on, and always come back to.</p>
+  <a href="about.html" class="btn">meet rhode</a>
+</div>
+
+<div class="quiz-strip">
+  <div class="quiz-inner">
+    <div class="quiz-label">find your routine</div>
+    <h2 class="quiz-title">What's your skin's biggest concern?</h2>
+    <div class="quiz-options">
+      <button class="quiz-opt" data-type="dry">dryness & dehydration</button>
+      <button class="quiz-opt" data-type="dull">dullness & uneven tone</button>
+      <button class="quiz-opt" data-type="sensitive">sensitivity & redness</button>
+      <button class="quiz-opt" data-type="oily">oiliness & texture</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-result-title" id="quizResultTitle"></div>
+      <div class="quiz-result-text" id="quizResultText"></div>
+    </div>
+    <a href="products.html" class="btn" style="border-color:rgba(240,237,232,.3);color:rgba(240,237,232,.7)">shop all products →</a>
+  </div>
+</div>
+
+<div class="editorial">
+  <div class="ed-visual">
+    <img src="img/r3.webp" alt="editorial" onerror="this.style.display='none'">
+    <span class="ed-bg-word">glow.</span>
+    <div class="ed-shapes" id="edShapes">
+      <div class="ed-s" style="width:64px;height:144px;background:linear-gradient(170deg,#c8c4bc,#a8a49c);animation-delay:0s"></div>
+      <div class="ed-s" style="width:48px;height:104px;background:linear-gradient(170deg,#d0ccc4,#b4b0a8);animation-delay:.9s"></div>
+      <div class="ed-s" style="width:56px;height:124px;background:linear-gradient(170deg,#c0bcb4,#a09c98);animation-delay:1.8s"></div>
+    </div>
+  </div>
+  <div class="ed-right reveal">
+    <p class="ed-label">best of butter · allure award winner</p>
+    <h2 class="ed-title">We're honored that the rhode Butter Balm won allure Best of Beauty.</h2>
+    <p class="ed-body">Recognized for its nourishing formula, the Peptide Lip Treatment has become a daily essential for thousands. Rich, non-sticky, and endlessly wearable.</p>
+    <div class="ed-links">
+      <a href="about.html" class="ed-link">Our Story <span>→</span></a>
+      <a href="about.html" class="ed-link">Mission <span>→</span></a>
+      <a href="about.html" class="ed-link">Philanthropy <span>→</span></a>
+      <a href="about.html" class="ed-link">Sustainability <span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="prod-feature">
+  <div class="pf-left">
+    <div class="pf-bg-label">cleanse</div>
+    <img src="img/pineapple refresh.webp" alt="Pineapple Refresh" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="pf-shape" style="display:none"></div>
+  </div>
+  <div class="pf-right reveal">
+    <div class="pf-stars">★★★★★</div>
+    <div class="pf-reviews">(1,336) reviews</div>
+    <div class="pf-name">pineapple refresh</div>
+    <div class="pf-sub">The daily cleanser</div>
+    <p class="pf-desc">A gentle everyday cleanser that leaves skin feeling clean, soft, and balanced — never stripped. Formulated with pineapple enzyme for a fresh, luminous complexion.</p>
+    <div class="pf-counter">1 / 5</div>
+    <div class="pf-progress"><div class="pf-progress-fill" id="pfProgress"></div></div>
+    <button class="btn dark" onclick="addCart('Pineapple Refresh','$30.00')">add to bag — $30.00</button>
+  </div>
+</div>
+
+<div class="ugc reveal">
+  <div class="ugc-top">
+    <h3>you + rhode</h3>
+    <a href="#">filter by review →</a>
+  </div>
+  <div class="ugc-grid">
+    <div class="ugc-cell">
+      <div class="ugc-inner">
+        <img src="img/r5.webp" alt="ugc 1" onerror="this.parentElement.style.background='linear-gradient(135deg,#ddd8d0,#c8c4bc)';this.style.display='none';this.parentElement.innerHTML+='<span style=font-size:2.5rem>✨</span>'">
+      </div>
+      <div class="ugc-overlay"><span class="ugc-overlay-tag">@rhodeskin</span></div>
+    </div>
+    <div class="ugc-cell">
+      <div class="ugc-inner">
+        <img src="img/r6.webp" alt="ugc 2" onerror="this.parentElement.style.background='linear-gradient(135deg,#d4d0c8,#c0bcb4)';this.style.display='none';this.parentElement.innerHTML+='<span style=font-size:2.5rem>🤍</span>'">
+      </div>
+      <div class="ugc-overlay"><span class="ugc-overlay-tag">@rhodeskin</span></div>
+    </div>
+    <div class="ugc-cell">
+      <div class="ugc-inner">
+        <img src="img/r7.webp" alt="ugc 3" onerror="this.parentElement.style.background='linear-gradient(135deg,#ccc8c0,#b8b4ac)';this.style.display='none';this.parentElement.innerHTML+='<span style=font-size:2.5rem>🌿</span>'">
+      </div>
+      <div class="ugc-overlay"><span class="ugc-overlay-tag">@rhodeskin</span></div>
+    </div>
+    <div class="ugc-cell">
+      <div class="ugc-inner">
+        <img src="img/r8.webp" alt="ugc 4" onerror="this.parentElement.style.background='linear-gradient(135deg,#d8d4cc,#c4c0b8)';this.style.display='none';this.parentElement.innerHTML+='<span style=font-size:2.5rem>💫</span>'">
+      </div>
+      <div class="ugc-overlay"><span class="ugc-overlay-tag">@rhodeskin</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="restore">
+  <div class="rest-left reveal">
+    <h2>To <em>RESTORE, PROTECT,</em> and NURTURE the skin you have now for lasting results that reveal themselves over time.</h2>
+    <a href="about.html" class="btn" style="margin-bottom:24px">our mission</a>
+    <div class="rest-links">
+      <a href="about.html" class="rest-link">mission <span>→</span></a>
+      <a href="about.html" class="rest-link">philanthropy <span>→</span></a>
+      <a href="about.html" class="rest-link">sustainability <span>→</span></a>
+    </div>
+  </div>
+  <div class="rest-right">
+    <img src="img/r1.webp" alt="restore" onerror="this.style.display='none'">
+    <div class="rest-blobs"><div class="rb rb1"></div><div class="rb rb2"></div></div>
+    <span class="rest-word">skin.</span>
+    <div class="rest-shapes">
+      <div class="rst-sh" style="width:52px;height:112px;background:linear-gradient(170deg,#ccc8c0,#b0aca4);animation-delay:0s"></div>
+      <div class="rst-sh" style="width:38px;height:82px;background:linear-gradient(170deg,#d0ccc4,#b4b0a8);animation-delay:.7s"></div>
+      <div class="rst-sh" style="width:62px;height:132px;background:linear-gradient(170deg,#c8c4bc,#aca8a0);animation-delay:1.4s"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sephora">
+  <div class="seph-rings"><div class="seph-ring sr1"></div><div class="seph-ring sr2"></div><div class="seph-ring sr3"></div></div>
+  <div class="seph-content reveal">
+    <h2>rhode</h2>
+    <p>at sephora</p>
+  </div>
+</div>
+
+<div class="big-logo"><span class="big-logo-text">rhode</span></div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-tagline">Join us on the rhode to an effortless glow.</p>
+      <p class="footer-sub">Glaze your inbox with tips, tricks &amp; exclusive content.</p>
+      <div class="footer-form"><input type="email" placeholder="Email Address" id="emailInput"><button onclick="handleSubscribe()">Subscribe</button></div>
+      <p style="font-size:10px;color:var(--mid);margin-top:8px">By signing up, you agree to our Privacy Policy.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Navigate</p>
+      <a href="index.html">Shop</a><a href="about.html">Our Story</a><a href="blog.html">Blog</a><a href="about.html">Impact</a><a href="blog.html">Vlog</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Social</p>
+      <div class="footer-social"><div class="sdot"></div>Instagram</div>
+      <div class="footer-social"><div class="sdot"></div>YouTube</div>
+      <div class="footer-social"><div class="sdot"></div>TikTok</div>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Support</p>
+      <p>We're here M–F 9am–5pm PST</p>
+      <a href="mailto:hello@rhodeskin.com">hello@rhodeskin.com</a>
+      <a href="contact.html">Contact Us</a>
+      <p style="margin-top:16px;font-size:10px;opacity:.45">© rhode 2024</p>
+    </div>
+  </div>
+  <div class="footer-bottom">Country / Region: Philippines (PHP) ▾</div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img-side" id="modalImgSide">
+      <img id="modalImg" src="" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="modal-img-fallback" id="modalImgFallback" style="display:none"></div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-stars" id="modalStars"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <button class="btn dark" id="modalAddBtn" onclick="">add to bag</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* --- CURSOR --- */
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}animRing();
+document.querySelectorAll('a,button,.prod-card,.ugc-cell,.quiz-opt').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='52px';ring.style.height='52px';ring.style.opacity='.2'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.opacity='.4'});
+});
+
+/* --- CART --- */
+function addCart(name,price){
+  let cart=JSON.parse(localStorage.getItem('rhode_cart')||'[]');
+  const ex=cart.find(i=>i.name===name);
+  if(ex)ex.qty++;else cart.push({name,price,qty:1});
+  localStorage.setItem('rhode_cart',JSON.stringify(cart));
+  notify(name+' added to bag 🤍');
+  updateCartLink();
+  // animate button
+  const btns=document.querySelectorAll('.add-btn');
+  btns.forEach(b=>{if(b.closest('[data-name="'+name+'"]')){b.classList.add('added');b.textContent='✓ added';setTimeout(()=>{b.classList.remove('added');b.textContent='+ add'},1800)}});
+}
+function updateCartLink(){
+  const cart=JSON.parse(localStorage.getItem('rhode_cart')||'[]');
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.querySelectorAll('.cart-link').forEach(el=>el.textContent=`cart (${count})`);
+}
+function notify(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2800);
+}
+updateCartLink();
+
+/* --- REVEAL --- */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* --- PROGRESS BAR --- */
+const pfObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    const fill=document.getElementById('pfProgress');
+    if(fill){setTimeout(()=>fill.style.width='20%',200)}
+  }
+},{threshold:.3});
+const pfEl=document.querySelector('.prod-feature');if(pfEl)pfObs.observe(pfEl);
+
+/* --- QUIZ --- */
+const quizData={
+  dry:{title:'Your routine: deep hydration',text:'Start with Glazing Milk, layer the Peptide Glazing Fluid, and finish with Barrier Restore Cream for all-day moisture.'},
+  dull:{title:'Your routine: luminous glow',text:'Pineapple Refresh cleanser + Peptide Glazing Fluid gives you bright, glass-skin energy morning and night.'},
+  sensitive:{title:'Your routine: gentle comfort',text:'Keep it simple: Barrier Restore Cream morning and night. Fragrance-free, barrier-loving, and deeply calming.'},
+  oily:{title:'Your routine: balancing clarity',text:'Pineapple Refresh + Glazing Milk (lightweight!) keeps texture smooth and pores clear without stripping.'}
+};
+document.querySelectorAll('.quiz-opt').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    const d=quizData[this.dataset.type];
+    document.getElementById('quizResultTitle').textContent=d.title;
+    document.getElementById('quizResultText').textContent=d.text;
+    document.getElementById('quizResult').classList.add('show');
+  });
+});
+
+/* --- QUICK VIEW MODAL --- */
+function openModal(card){
+  const name=card.dataset.name;
+  const price=card.dataset.price;
+  const cat=card.dataset.cat;
+  const stars=card.dataset.stars;
+  const reviews=card.dataset.reviews;
+  const desc=card.dataset.desc;
+  const img=card.dataset.img;
+  document.getElementById('modalCat').textContent=cat+' · '+reviews+' reviews';
+  document.getElementById('modalName').textContent=name;
+  document.getElementById('modalStars').textContent=stars;
+  document.getElementById('modalDesc').textContent=desc;
+  document.getElementById('modalPrice').textContent=price;
+  const imgEl=document.getElementById('modalImg');
+  imgEl.src=img;imgEl.alt=name;imgEl.style.display='block';
+  document.getElementById('modalImgFallback').style.display='none';
+  document.getElementById('modalAddBtn').onclick=function(){addCart(name,price);closeModal()};
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modalOverlay'))return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* --- SUBSCRIBE --- */
+function handleSubscribe(){
+  const el=document.getElementById('emailInput');
+  if(!el.value||!el.value.includes('@')){notify('Please enter a valid email 💌');return;}
+  notify('Thanks for subscribing! ✨');el.value='';
+}
+</script>
+</body>
+</html>
